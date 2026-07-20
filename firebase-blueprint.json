@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "MonthData": {
+      "title": "MonthData",
+      "description": "User monthly habits and mental state data document",
+      "type": "object",
+      "properties": {
+        "habits": {
+          "type": "array",
+          "description": "Array of habits"
+        },
+        "mentalState": {
+          "type": "object",
+          "description": "Mental state logging for mood and motivation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "habits",
+        "mentalState"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}/data/{year_month}": {
+      "schema": "MonthData",
+      "description": "User habit and mental state logs grouped by month"
+    }
+  }
+}

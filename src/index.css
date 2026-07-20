@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Mr+De+Haviland&family=Mrs+Saint+Delafield&family=Sacramento&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-y: auto;
+    overflow-x: hidden;
+    user-select: none;
+    background-color: #f5f4f0;
+    color: #2d2a27;
+  }
+}
+
+/* Custom styles for Glassmorphism & Desktop UI */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card-light {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.active-window-glow {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+              0 0 40px rgba(99, 102, 241, 0.15);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(117, 114, 107, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(117, 114, 107, 0.4);
+}
+
+/* Adaptive styles for dark background scrollbars */
+.bg-\[\#0f0f11\] ::-webkit-scrollbar-thumb,
+.bg-\[\#18181b\] ::-webkit-scrollbar-thumb,
+.bg-\[\#242427\] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bg-\[\#0f0f11\] ::-webkit-scrollbar-thumb:hover,
+.bg-\[\#18181b\] ::-webkit-scrollbar-thumb:hover,
+.bg-\[\#242427\] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Custom scroll line for Theme Settings drawer */
+.theme-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.theme-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color, rgba(117, 114, 107, 0.45));
+  border-radius: 99px;
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-color-hover, rgba(117, 114, 107, 0.65));
+}
+
+/* Custom cursors */
+.cursor-default {
+  cursor: default;
+}
+
+/* Custom visible tiny scrollbar for emoji selector */
+.emoji-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.emoji-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 99px;
+}
+
+.emoji-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 99px;
+}
+
+.emoji-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Custom animation keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+

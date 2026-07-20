@@ -1,0 +1,50 @@
+# Electron Builder Configuration
+# Configures the packaging, signing, and automatic update distribution pipelines.
+
+appId: com.developer.habitmentaltracker
+productName: Habit & Mental State Tracker
+copyright: Copyright © 2026 Developer
+
+# Distribution targets
+directories:
+  output: dist-desktop
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+# Windows-specific packaging & signing configuration
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  # Windows Authenticode Code Signing Configuration
+  # The signing certificate and key are supplied dynamically during the build workflow
+  # via the CSC_LINK and CSC_KEY_PASSWORD environment variables.
+  publisherName:
+    - "CN=Developer, O=Developer, C=US"
+  verifyUpdateCodeSignature: true # Auto-updater verifies that the update signature matches this app's signature
+
+# NSIS Installer Setup (Industry best practice for silent user-level auto-updates)
+nsis:
+  oneClick: true
+  perMachine: false # User-level installation (installs in Local AppData)
+  # This avoids requiring Windows Administrative privileges (UAC prompt) for installing auto-updates!
+  allowToChangeInstallationDirectory: false
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "Habit Tracker"
+  runAfterFinish: true
+
+# Release Publisher Details (Hosts update metadata and installer files securely)
+publish:
+  provider: github
+  owner: yashwaanjum422 # GitHub username or Organization
+  repo: habit-mental-tracker # Private or public GitHub repository
+  private: true # Keep releases secure and private if desired
+  releaseType: release

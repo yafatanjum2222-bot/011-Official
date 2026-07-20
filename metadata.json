@@ -1,0 +1,6 @@
+{
+  "name": "011",
+  "description": "A high-fidelity, fully interactive professional Habit Tracker dashboard with daily and weekly progress charts, comprehensive monthly grid, mental state tracking, and detailed habit analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
