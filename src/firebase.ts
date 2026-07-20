@@ -12,17 +12,17 @@ import {
 } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBl6270V65EuVXb-3COjzt6Rh5DhQky_w8",
-  authDomain: "just-ellipse-r7c1c.firebaseapp.com",
-  projectId: "just-ellipse-r7c1c",
-  storageBucket: "just-ellipse-r7c1c.firebasestorage.app",
-  messagingSenderId: "855723102577",
-  appId: "1:855723102577:web:1a846e67974e65df4ea6d0"
+  apiKey: "AIzaSyBIBzLQGI6UuZjDTCfo4cOIAq5sgVrpfJQ",
+  authDomain: "official-57310.firebaseapp.com",
+  projectId: "official-57310",
+  storageBucket: "official-57310.firebasestorage.app",
+  messagingSenderId: "179873740782",
+  appId: "1:179873740782:web:6e6181c38e06d81cc940ff"
 };
 
 const app = initializeApp(firebaseConfig);
 
-export const db = getFirestore(app, "ai-studio-011-2dc754eb-d1f2-4d98-8ed4-112190450f3e");
+export const db = getFirestore(app);
 
 
 export const auth = getAuth(app);
