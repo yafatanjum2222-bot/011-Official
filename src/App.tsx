@@ -1019,7 +1019,7 @@ export default function App() {
         <div className="space-y-4 2xl:space-y-6">
           
           {/* TOP ROW: Title & Charts */}
-          <div className="grid grid-cols-12 gap-3 2xl:gap-5">
+         <div className="grid grid-cols-12 gap-1">
             
             {/* Box 1: Personal Control & Settings */}
             <div className={`col-span-3 border p-4 shadow-sm transition-colors duration-300 relative flex flex-col justify-center ${activeTheme.cardBg} ${activeTheme.border}`}>
@@ -1350,7 +1350,7 @@ export default function App() {
                           className="absolute left-0 right-0 flex items-center h-0"
                           style={{ top: `${topPercent}%` }}
                         >
-                          <span className="text-[9px] 2xl:text-[10px] font-mono font-bold text-[#615d58] w-7 pr-1 text-right absolute left-0 -translate-y-1/2">
+                          <span className="text-[9px] 2xl:text-[10px] font-mono font-bold text-[#615d58] w-7 pr-1 text-right absolute left-0 -translate-y-0">
                             {val}%
                           </span>
                           <div className="w-full border-t border-[#bbb8b1]/30 border-dashed ml-7" />
@@ -1383,10 +1383,10 @@ export default function App() {
                 </div>
 
                 {/* X Axis Labels */}
-                <div className="flex pl-7 pr-0 mt-3.5 mb-1.5 justify-between select-none">
+                <div className="flex pl-7 pr-0 mt-3 mb-1 justify-between select-none">
                   {dailyProgressData.map((d) => (
                     <div key={d.day} className="flex-1 flex flex-col items-center leading-none px-[1px]">
-                      <span className="text-[7.5px] 2xl:text-[8.5px] font-mono font-bold text-[#615d58] opacity-85 transform rotate-[-45deg] origin-center whitespace-nowrap inline-block">
+                      <span className="text-[7px] 2xl:text-[8px] font-mono font-bold text-[#615d58] opacity-150 transform rotate-[-45deg] origin-center whitespace-nowrap inline-block">
                         {getWeekdayName(d.day)}
                       </span>
                     </div>
@@ -1398,7 +1398,7 @@ export default function App() {
             <div className={`col-span-2 border p-3 2xl:p-4 shadow-sm flex flex-col min-h-[160px] 2xl:min-h-[200px] transition-colors duration-300 ${activeTheme.cardBg} ${activeTheme.border}`}>
               <div className={`flex items-center gap-2 border-b pb-1.5 mb-1.5 ${activeTheme.border}`}>
                 <TrendingUp className="w-4 h-4 text-[#10b981] stroke-[2.5]" />
-                <span className="text-sm font-black tracking-wider uppercase text-[#2d2a27]">Weekly Progress</span>
+                <span className="text-sm font-black tracking-wider uppercase text-[#2d2a27] whitespace-nowrap">Weekly Progress</span>
               </div>
               
               {/* Weekly Bar Chart container */}
@@ -1415,7 +1415,7 @@ export default function App() {
                           className="absolute left-0 right-0 flex items-center h-0"
                           style={{ top: `${topPercent}%` }}
                         >
-                          <span className="text-[9px] 2xl:text-[10px] font-mono font-bold text-[#615d58] w-7 pr-1 text-right absolute left-0 -translate-y-1/2">
+                          <span className="text-[9px] 2xl:text-[10px] font-mono font-bold text-[#615d58] w-7 pr-1 text-right absolute left-0 -translate-y-0">
                             {val}%
                           </span>
                           <div className="w-full border-t border-[#bbb8b1]/30 border-dashed ml-7" />
@@ -1463,15 +1463,15 @@ export default function App() {
             {/* Box 4: Goal / Completed / Left Numbers */}
             <div className="col-span-1 bg-white border border-[#bbb8b1] p-2 shadow-sm flex flex-col justify-between text-center min-h-[160px] 2xl:min-h-[200px] gap-1">
               <div className="flex-1 flex flex-col justify-center border border-[#bbb8b1] bg-[#fcfbf9] py-0.5">
-                <div className="text-xs font-black uppercase tracking-wider text-[#615d58]">Goal</div>
+                <div className="text-[10px] font-black uppercase tracking-wider text-[#615d58]">Goal</div>
                 <div className="text-xl 2xl:text-2xl font-black font-mono text-[#2d2a27] leading-none">{totalPossibleChecks}</div>
               </div>
               <div className="flex-1 flex flex-col justify-center border border-[#bbb8b1] bg-[#fcfbf9] py-0.5">
-                <div className="text-xs font-black uppercase tracking-wider text-[#615d58]">Completed</div>
+                <div className="text-[10px] font-black uppercase tracking-wider text-[#615d58]">Completed</div>
                 <div className="text-xl 2xl:text-2xl font-black font-mono text-[#2d2a27] leading-none">{totalCompletedChecks}</div>
               </div>
               <div className="flex-1 flex flex-col justify-center border border-[#bbb8b1] bg-[#fcfbf9] py-0.5">
-                <div className="text-xs font-black uppercase tracking-wider text-[#615d58]">Left</div>
+                <div className="text-[10px] font-black uppercase tracking-wider text-[#615d58]">Left</div>
                 <div className="text-xl 2xl:text-2xl font-black font-mono text-[#2d2a27] leading-none">{totalLeftChecks}</div>
               </div>
             </div>
@@ -1696,9 +1696,9 @@ export default function App() {
                       </tr>
                     ))}
 
-                    {/* Spacer Row */}
-                    <tr className="h-2 bg-transparent">
-                      <td colSpan={daysInMonth + 1} className="border-none"></td>
+                   {/* Spacer Row */}
+                   <tr className="h-2 bg-transparent">
+                     <td colSpan={daysInMonth + 1} className="border-none"></td>
                     </tr>
 
                     {/* Mental State Header Header */}
@@ -1714,7 +1714,8 @@ export default function App() {
                     <tr className="hover:bg-black/[0.02] transition-colors">
                       <td className="w-[14%] min-w-[160px] bg-[#bbb8b1] border border-white text-left px-2 py-1.5 text-sm font-bold text-[#2d2a27]">
                         Mood 🧠
-                      </td>
+                      </td>+
+                      
                       {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(day => {
                         const val = mentalState.mood[day] || 7;
                         return (
