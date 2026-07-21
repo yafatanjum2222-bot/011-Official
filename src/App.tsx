@@ -1696,9 +1696,9 @@ export default function App() {
                       </tr>
                     ))}
 
-                   {/* Spacer Row */}
-                   <tr className="h-2 bg-transparent">
-                     <td colSpan={daysInMonth + 1} className="border-none"></td>
+                    {/* Spacer Row */}
+                    <tr className="h-2 bg-transparent">
+                      <td colSpan={daysInMonth + 1} className="border-none"></td>
                     </tr>
 
                     {/* Mental State Header Header */}
@@ -1714,8 +1714,7 @@ export default function App() {
                     <tr className="hover:bg-black/[0.02] transition-colors">
                       <td className="w-[14%] min-w-[160px] bg-[#bbb8b1] border border-white text-left px-2 py-1.5 text-sm font-bold text-[#2d2a27]">
                         Mood 🧠
-                      </td>+
-                      
+                      </td>
                       {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(day => {
                         const val = mentalState.mood[day] || 7;
                         return (
